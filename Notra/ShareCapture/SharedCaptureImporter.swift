@@ -28,7 +28,7 @@ actor SharedCaptureImporter {
         guard let inboxURL = requestedInboxURL ?? inboxURL,
               let destination = requestedDestination ?? destination
         else {
-            return Result(errors: [NoteRepositoryError.storageUnavailable.localizedDescription])
+            return Result()
         }
         var result = Result()
         let fileManager = FileManager.default
