@@ -106,8 +106,9 @@ struct NoteStorageConfiguration {
 
     /// Resolves an absent or invalid preference using the availability-aware default.
     func resolvedLocation(preference: NoteStoragePreferenceStorage) -> NoteStorageLocation {
-        preference.location ?? (isICloudAvailable ? .iCloud : .localStore)
+        return .localStore
     }
+
 
     private var validContainerIdentifier: String? {
         guard let iCloudContainerIdentifier else {
