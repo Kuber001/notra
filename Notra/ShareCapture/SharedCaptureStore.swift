@@ -9,13 +9,7 @@ nonisolated struct SharedCaptureStore: Sendable {
 
     #if os(iOS)
     nonisolated static func production() throws -> SharedCaptureStore {
-        guard let identifier = Bundle.main.object(forInfoDictionaryKey: appGroupIdentifierKey) as? String,
-              !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: identifier)
-        else {
-            throw NoteRepositoryError.storageUnavailable
-        }
-        let inboxURL = groupURL.appendingPathComponent(inboxName, isDirectory: true)
+        let inboxURL = FileManager.default.temporaryDirectory.appendingPathComponent(inboxName, isDirectory: true)
         try FileManager.default.createDirectory(at: inboxURL, withIntermediateDirectories: true)
         return SharedCaptureStore(rootURL: inboxURL)
     }
