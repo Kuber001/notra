@@ -15,15 +15,15 @@ struct ShareCaptureLifecycleModifier: ViewModifier {
             }
             .onChange(of: scenePhase) {
                 guard scenePhase == .active else { return }
-                Task { await store.importSharedCaptures() }
+                // Task { await store.importSharedCaptures() }
             }
             .onChange(of: store.isLoading) { wasLoading, isLoading in
                 guard wasLoading, !isLoading else { return }
-                Task { await store.importSharedCaptures() }
+                // Task { await store.importSharedCaptures() }
             }
             .onChange(of: store.isChangingStorage) { wasChanging, isChanging in
                 guard wasChanging, !isChanging else { return }
-                Task { await store.importSharedCaptures() }
+                // Task { await store.importSharedCaptures() }
             }
             .onChange(of: store.storageLocation) {
                 onStorageChanged()
